@@ -12,27 +12,26 @@ export function PrinciplesSection({ locale }: PrinciplesSectionProps) {
     <section
       id="principles"
       ref={ref}
-      className="section reveal"
+      className="section-principles reveal"
       data-visible={visible}
       aria-labelledby="principles-heading"
     >
-      <div className="container">
-        <div className="section-header">
-          <div>
-            <div className="section-eyebrow tabular">{UI_COPY.principles.eyebrow[locale]}</div>
-            <h2 id="principles-heading" className="section-title">
-              {UI_COPY.principles.title[locale]}
-            </h2>
-            <p className="section-desc">{UI_COPY.principles.desc[locale]}</p>
-          </div>
+      <div className="container principles-split">
+        <div className="principles-lead-col">
+          <h2 id="principles-heading" className="section-title">
+            {UI_COPY.principles.title[locale]}
+          </h2>
+          <p className="principles-lead-note">{UI_COPY.principles.note[locale]}</p>
         </div>
 
-        <div className="principles-grid">
+        <div className="principles-list">
           {PRINCIPLES.map((item) => (
-            <article key={item.index} className="principle-card">
+            <article key={item.index} className="principle-row">
               <span className="principle-index tabular">{item.index}</span>
-              <h3 className="principle-title">{item.title[locale]}</h3>
-              <p className="principle-body">{item.body[locale]}</p>
+              <div>
+                <h3 className="principle-title">{item.title[locale]}</h3>
+                <p className="principle-body">{item.body[locale]}</p>
+              </div>
             </article>
           ))}
         </div>
