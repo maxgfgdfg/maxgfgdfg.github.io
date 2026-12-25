@@ -12,38 +12,24 @@ export function StackSection({ locale }: StackSectionProps) {
     <section
       id="stack"
       ref={ref}
-      className="section reveal"
+      className="section-stack reveal"
       data-visible={visible}
       aria-labelledby="stack-heading"
     >
       <div className="container">
-        <div className="section-header">
-          <div>
-            <div className="section-eyebrow tabular">{UI_COPY.stack.eyebrow[locale]}</div>
-            <h2 id="stack-heading" className="section-title">
-              {UI_COPY.stack.title[locale]}
-            </h2>
-            <p className="section-desc">{UI_COPY.stack.desc[locale]}</p>
-          </div>
+        <div className="section-head" style={{ marginBottom: 28 }}>
+          <h2 id="stack-heading" className="section-title section-title-compact">
+            {UI_COPY.stack.title[locale]}
+          </h2>
         </div>
 
-        <div className="stack-grid">
+        <div className="ledger-list">
           {STACK_GROUPS.map((group) => (
-            <article key={group.id} className="stack-cell">
-              <div className="stack-cell-head">
-                <h3 className="stack-cell-title">{group.title[locale]}</h3>
-                <span className="stack-cell-index tabular">{group.index}</span>
-              </div>
-              <p className="stack-cell-note">{group.note[locale]}</p>
-              <div className="stack-items">
-                {group.items.map((item) => (
-                  <span key={item} className="stack-chip">
-                    <span className="stack-dot" aria-hidden="true" />
-                    <span>{item}</span>
-                  </span>
-                ))}
-              </div>
-            </article>
+            <div key={group.id} className="ledger-row">
+              <h3 className="ledger-layer">{group.title[locale]}</h3>
+              <p className="ledger-note">{group.note[locale]}</p>
+              <p className="ledger-tools">{group.items.join(' · ')}</p>
+            </div>
           ))}
         </div>
       </div>
