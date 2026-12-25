@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { UI_COPY, type Locale, type ProjectItem } from '../data/content';
 import { IconArrowUpRight, IconCheck, IconClose, IconCopy, IconGitHub } from './Icons';
 
@@ -13,18 +13,57 @@ export function ProjectDialog({ project, locale, onClose, onCopyUrl }: ProjectDi
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const closeRef = useRef<HTMLButtonElement | null>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
+  const exitTimerRef = useRef<number | null>(null);
+  const [renderedProject, setRenderedProject] = useState<ProjectItem | null>(project);
+  const [closing, setClosing] = useState(false);
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (exitTimerRef.current !== null) {
+      window.clearTimeout(exitTimerRef.current);
+      exitTimerRef.current = null;
+    }
+
+    if (project) {
+      setRenderedProject(project);
+      setClosing(false);
+      setCopied(false);
+      return;
+    }
+
+    if (renderedProject) {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      setClosing(true);
+      exitTimerRef.current = window.setTimeout(
+        () => {
+          setRenderedProject(null);
+          setClosing(false);
+          exitTimerRef.current = null;
+        },
+        reduced ? 90 : 175,
+      );
+    }
+
+    return () => {
+      if (exitTimerRef.current !== null) {
+        window.clearTimeout(exitTimerRef.current);
+      }
+    };
+  }, [project, renderedProject]);
+
+  const requestClose = useCallback(() => {
+    onClose();
+  }, [onClose]);
 
   useEffect(() => {
     if (!project) return;
     previousFocusRef.current = document.activeElement as HTMLElement | null;
     closeRef.current?.focus();
-    setCopied(false);
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         event.preventDefault();
-        onClose();
+        requestClose();
         return;
       }
       if (event.key === 'Tab' && dialogRef.current) {
@@ -53,15 +92,20 @@ export function ProjectDialog({ project, locale, onClose, onCopyUrl }: ProjectDi
     return () => {
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', handleKeyDown);
-      previousFocusRef.current?.focus();
+      const target = previousFocusRef.current;
+      window.requestAnimationFrame(() => {
+        if (!document.querySelector('[role="dialog"][data-state="open"]')) {
+          target?.focus();
+        }
+      });
     };
-  }, [project, onClose]);
+  }, [project, requestClose]);
 
-  if (!project) return null;
+  if (!renderedProject) return null;
 
   function handleCopy() {
-    if (!project) return;
-    onCopyUrl(project.repoUrl);
+    if (!renderedProject) return;
+    onCopyUrl(renderedProject.repoUrl);
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1800);
   }
@@ -69,16 +113,18 @@ export function ProjectDialog({ project, locale, onClose, onCopyUrl }: ProjectDi
   return (
     <div
       className="dialog-backdrop"
+      data-state={closing ? 'closing' : 'open'}
       role="presentation"
       onClick={(event) => {
         if (event.target === event.currentTarget) {
-          onClose();
+          requestClose();
         }
       }}
     >
       <div
         ref={dialogRef}
         className="dialog-panel"
+        data-state={closing ? 'closing' : 'open'}
         role="dialog"
         aria-modal="true"
         aria-labelledby="project-dialog-title"
@@ -86,15 +132,15 @@ export function ProjectDialog({ project, locale, onClose, onCopyUrl }: ProjectDi
         <div className="dialog-head">
           <div>
             <div className="project-meta-row" style={{ marginBottom: 8 }}>
-              <span className="project-index tabular">{project.index}</span>
+              <span className="project-index tabular">{renderedProject.index}</span>
               <span
-                className={`project-kind${project.featured ? ' project-kind-featured' : ''}`}
+                className={`project-kind${renderedProject.featured ? '' : ' project-kind-quiet'}`}
               >
-                {project.kindLabel[locale]}
+                {renderedProject.kindLabel[locale]}
               </span>
             </div>
-            <h2 id="project-dialog-title" className="project-title">
-              {project.name}
+            <h2 id="project-dialog-title" className="project-title-lead" style={{ fontSize: '1.65rem' }}>
+              {renderedProject.name}
             </h2>
           </div>
 
@@ -102,7 +148,7 @@ export function ProjectDialog({ project, locale, onClose, onCopyUrl }: ProjectDi
             ref={closeRef}
             type="button"
             className="icon-btn"
-            onClick={onClose}
+            onClick={requestClose}
             aria-label={UI_COPY.work.close[locale]}
           >
             <IconClose size={16} />
@@ -112,13 +158,13 @@ export function ProjectDialog({ project, locale, onClose, onCopyUrl }: ProjectDi
         <div className="dialog-body">
           <div>
             <h3 className="dialog-subtitle">{UI_COPY.work.dialogArch[locale]}</h3>
-            <p className="project-summary">{project.architectureNotes[locale]}</p>
+            <p className="project-summary">{renderedProject.architectureNotes[locale]}</p>
           </div>
 
           <div>
             <h3 className="dialog-subtitle">{UI_COPY.work.dialogHighlights[locale]}</h3>
             <ul className="project-highlights">
-              {project.highlights[locale].map((point) => (
+              {renderedProject.highlights[locale].map((point) => (
                 <li key={point}>{point}</li>
               ))}
             </ul>
@@ -126,9 +172,9 @@ export function ProjectDialog({ project, locale, onClose, onCopyUrl }: ProjectDi
 
           <div>
             <h3 className="dialog-subtitle">{UI_COPY.work.dialogStack[locale]}</h3>
-            <div className="tag-list" style={{ paddingTop: 0 }}>
-              {project.stack.map((tech) => (
-                <span key={tech} className="tag">
+            <div className="tag-line" style={{ paddingTop: 0 }}>
+              {renderedProject.stack.map((tech) => (
+                <span key={tech} className="tag-pill">
                   {tech}
                 </span>
               ))}
@@ -139,7 +185,7 @@ export function ProjectDialog({ project, locale, onClose, onCopyUrl }: ProjectDi
         <div className="dialog-foot">
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
             <a
-              href={project.repoUrl}
+              href={renderedProject.repoUrl}
               target="_blank"
               rel="noreferrer"
               className="btn btn-primary btn-sm"
@@ -149,9 +195,9 @@ export function ProjectDialog({ project, locale, onClose, onCopyUrl }: ProjectDi
               <IconArrowUpRight size={13} />
             </a>
 
-            {project.liveUrl ? (
+            {renderedProject.liveUrl ? (
               <a
-                href={project.liveUrl}
+                href={renderedProject.liveUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="btn btn-secondary btn-sm"
