@@ -1,0 +1,84 @@
+/* ==========================================================================
+   Semantic Color, Typography & Surface Tokens
+   GitHub dark-adjacent architectural palette with WCAG AA contrast
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* Surfaces (60% canvas, 30% structural panels) */
+  --bg-canvas: #090d13;
+  --bg-surface: #101620;
+  --bg-surface-hover: #141c29;
+  --bg-elevated: #151d2b;
+  --bg-inset: #0c1118;
+  --bg-header: rgba(9, 13, 19, 0.88);
+  --bg-backdrop: rgba(4, 7, 11, 0.74);
+
+  /* Hairline borders */
+  --border-subtle: rgba(196, 212, 232, 0.09);
+  --border-strong: rgba(196, 212, 232, 0.18);
+  --border-accent: rgba(88, 166, 255, 0.45);
+  --border-green: rgba(63, 185, 80, 0.38);
+
+  /* Typography colors (muted silver, reduced white against OLED halation) */
+  --text-primary: #e6edf3;
+  --text-secondary: #a8b4c4;
+  --text-muted: #8291a5;
+  --text-inverse: #090d13;
+
+  /* Accents (10% budget) */
+  --accent-blue: #58a6ff;
+  --accent-blue-hover: #79b8ff;
+  --accent-blue-soft: rgba(88, 166, 255, 0.12);
+  --accent-green: #3fb950;
+  --accent-green-soft: rgba(63, 185, 80, 0.12);
+
+  /* Architectural drafting grid */
+  --grid-line: rgba(196, 212, 232, 0.032);
+
+  /* Subtle top edge highlight for dark elevation */
+  --edge-highlight: inset 0 1px 0 rgba(230, 237, 243, 0.05);
+  --shadow-dialog: 0 28px 80px rgba(0, 0, 0, 0.62), 0 0 0 1px var(--border-strong);
+
+  /* Font stacks (Latin + Cyrillic native support) */
+  --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Scale */
+  --container-max: 1160px;
+  --header-height: 60px;
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  /* Spacing rhythm (4/8px grid) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+
+  /* Layers */
+  --z-header: 30;
+  --z-dialog: 60;
+  --z-palette: 70;
+  --z-toast: 80;
+}
+
+@supports (color: oklch(0.5 0.1 250)) {
+  :root {
+    --text-primary: oklch(0.935 0.008 245);
+    --text-secondary: oklch(0.765 0.018 250);
+    --text-muted: oklch(0.648 0.022 252);
+  }
+}
