@@ -1,53 +1,55 @@
 /* ==========================================================================
-   Motion Design Tokens (compositor-only: transform, opacity, clip-path)
+   Motion Design Tokens (60/120 FPS compositor-only: transform, opacity, clip-path)
    ========================================================================== */
 
 :root {
+  /* Functional timing scale (100ms - 520ms) */
   --motion-duration-instant: 100ms;
   --motion-duration-fast: 150ms;
   --motion-duration-normal: 240ms;
   --motion-duration-moderate: 320ms;
-  --motion-duration-slow: 460ms;
+  --motion-duration-slow: 520ms;
 
-  /* Asymmetric exits (20-30% faster than matching enter) */
-  --motion-duration-exit-fast: 120ms;
-  --motion-duration-exit-normal: 180ms;
-  --motion-duration-exit-moderate: 240ms;
-  --motion-duration-exit-slow: 320ms;
+  /* Asymmetric exits (25-30% faster than matching enter) */
+  --motion-duration-exit-fast: 115ms;
+  --motion-duration-exit-normal: 175ms;
+  --motion-duration-exit-moderate: 225ms;
+  --motion-duration-exit-slow: 360ms;
 
-  /* Stagger cadence */
-  --motion-stagger-tight: 35ms;
-  --motion-stagger-normal: 45ms;
-  --motion-stagger-max-total: 400ms;
+  /* Stagger cadence (capped well under 450ms total) */
+  --motion-stagger-tight: 40ms;
+  --motion-stagger-normal: 55ms;
+  --motion-stagger-max-total: 360ms;
 
-  /* Curves */
+  /* Character curves */
   --motion-ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
   --motion-ease-exit: cubic-bezier(0.7, 0, 0.84, 0);
   --motion-ease-move: cubic-bezier(0.22, 1, 0.36, 1);
   --motion-ease-editorial: cubic-bezier(0.19, 1, 0.22, 1);
+  --motion-ease-tactile: cubic-bezier(0.2, 0.8, 0.2, 1);
 
-  /* Transform deltas */
+  /* Compositor-safe spatial deltas */
   --motion-distance-xs: 4px;
-  --motion-distance-sm: 10px;
-  --motion-distance-md: 16px;
-  --motion-scale-press: 0.975;
-  --motion-scale-enter: 0.97;
+  --motion-distance-sm: 12px;
+  --motion-distance-md: 18px;
+  --motion-scale-press: 0.978;
+  --motion-scale-enter: 0.972;
 
-  --motion-opacity-fallback: 120ms;
+  --motion-opacity-fallback: 110ms;
 }
 
 @media (prefers-reduced-motion: reduce) {
   :root {
     --motion-duration-instant: 0.01ms;
-    --motion-duration-fast: 80ms;
-    --motion-duration-normal: 100ms;
-    --motion-duration-moderate: 120ms;
-    --motion-duration-slow: 120ms;
+    --motion-duration-fast: 70ms;
+    --motion-duration-normal: 90ms;
+    --motion-duration-moderate: 110ms;
+    --motion-duration-slow: 110ms;
 
     --motion-duration-exit-fast: 60ms;
-    --motion-duration-exit-normal: 80ms;
-    --motion-duration-exit-moderate: 100ms;
-    --motion-duration-exit-slow: 100ms;
+    --motion-duration-exit-normal: 75ms;
+    --motion-duration-exit-moderate: 90ms;
+    --motion-duration-exit-slow: 90ms;
 
     --motion-stagger-tight: 0ms;
     --motion-stagger-normal: 0ms;
@@ -57,6 +59,7 @@
     --motion-ease-exit: cubic-bezier(0.2, 0, 0, 1);
     --motion-ease-move: cubic-bezier(0.2, 0, 0, 1);
     --motion-ease-editorial: cubic-bezier(0.2, 0, 0, 1);
+    --motion-ease-tactile: cubic-bezier(0.2, 0, 0, 1);
 
     --motion-distance-xs: 0px;
     --motion-distance-sm: 0px;
