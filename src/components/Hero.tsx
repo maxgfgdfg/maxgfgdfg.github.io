@@ -1,6 +1,6 @@
 import { useState, type CSSProperties } from 'react';
 import { PROFILE, UI_COPY, type Locale } from '../data/content';
-import { IconArrowDown, IconArrowUpRight, IconCheck, IconCopy, IconGitHub, IconSearch, IconTerminal } from './Icons';
+import { IconArrowDown, IconArrowUpRight, IconCheck, IconCopy, IconGitHub, IconSearch } from './Icons';
 
 interface HeroProps {
   locale: Locale;
@@ -12,6 +12,7 @@ interface HeroProps {
 export function Hero({ locale, isMac, onOpenPalette, onCopyGithub }: HeroProps) {
   const [copied, setCopied] = useState(false);
   const shortcut = isMac ? '⌘K' : 'Ctrl+K';
+  const [firstName, lastName] = PROFILE.name.split(' ');
 
   function handleCopy() {
     onCopyGithub();
@@ -21,45 +22,33 @@ export function Hero({ locale, isMac, onOpenPalette, onCopyGithub }: HeroProps) 
 
   return (
     <section id="top" className="hero" aria-labelledby="hero-heading">
-      <div className="container hero-grid">
-        <div>
-          <div className="hero-enter" style={{ '--enter-delay': '0ms' } as CSSProperties}>
-            <div className="status-pill">
-              <span className="status-dot" aria-hidden="true" />
-              <span>{UI_COPY.hero.status[locale]}</span>
-            </div>
+      <div className="container">
+        <div className="hero-top-meta hero-enter" style={{ '--enter-delay': '0ms' } as CSSProperties}>
+          <div className="status-pill">
+            <span className="status-dot" aria-hidden="true" />
+            <span>{UI_COPY.hero.status[locale]}</span>
           </div>
+          <span className="hero-coords">{UI_COPY.hero.coords[locale]}</span>
+        </div>
 
-          <div
-            className="hero-eyebrow hero-enter"
-            style={{ '--enter-delay': '45ms' } as CSSProperties}
-          >
-            <span>{PROFILE.handle}</span>
-            <span className="hero-eyebrow-sep" aria-hidden="true">
-              /
+        <div className="hero-masthead-wrap">
+          <h1 id="hero-heading" className="hero-title">
+            <span className="hero-title-line hero-slit" style={{ '--enter-delay': '40ms' } as CSSProperties}>
+              {firstName}
             </span>
-            <span className="hero-eyebrow-role">{UI_COPY.hero.role[locale]}</span>
-          </div>
-
-          <h1
-            id="hero-heading"
-            className="hero-title hero-enter"
-            style={{ '--enter-delay': '90ms' } as CSSProperties}
-          >
-            {PROFILE.name}
+            <span
+              className="hero-title-line hero-title-line-accent hero-slit"
+              style={{ '--enter-delay': '95ms' } as CSSProperties}
+            >
+              {lastName}
+            </span>
           </h1>
+        </div>
 
-          <p
-            className="hero-lead hero-enter"
-            style={{ '--enter-delay': '135ms' } as CSSProperties}
-          >
-            {UI_COPY.hero.lead[locale]}
-          </p>
+        <div className="hero-stage-row hero-enter" style={{ '--enter-delay': '155ms' } as CSSProperties}>
+          <p className="hero-lead">{UI_COPY.hero.lead[locale]}</p>
 
-          <div
-            className="hero-actions hero-enter"
-            style={{ '--enter-delay': '180ms' } as CSSProperties}
-          >
+          <div className="hero-actions">
             <a href="#work" className="btn btn-primary">
               <span>{UI_COPY.hero.ctaProjects[locale]}</span>
               <IconArrowDown size={15} />
@@ -89,44 +78,24 @@ export function Hero({ locale, isMac, onOpenPalette, onCopyGithub }: HeroProps) 
           </div>
         </div>
 
-        <aside
-          className="manifest-panel hero-enter"
-          style={{ '--enter-delay': '160ms' } as CSSProperties}
-          aria-label={UI_COPY.hero.manifestFile}
-        >
-          <div className="manifest-head">
-            <span className="manifest-file">
-              <IconTerminal size={13} />
-              <span>{UI_COPY.hero.manifestFile}</span>
-            </span>
-            <span className="manifest-badge">{UI_COPY.hero.manifestState[locale]}</span>
+        <dl className="datum-strip hero-enter" style={{ '--enter-delay': '215ms' } as CSSProperties}>
+          <div className="datum-item">
+            <dt>{UI_COPY.hero.datum.handle[locale]}</dt>
+            <dd>{PROFILE.handle}</dd>
           </div>
-
-          <dl className="manifest-rows">
-            <div className="manifest-row">
-              <dt>{UI_COPY.hero.manifestRows.handle[locale]}</dt>
-              <dd>{PROFILE.handle}</dd>
-            </div>
-            <div className="manifest-row">
-              <dt>{UI_COPY.hero.manifestRows.focus[locale]}</dt>
-              <dd>{UI_COPY.hero.manifestRows.focusVal[locale]}</dd>
-            </div>
-            <div className="manifest-row">
-              <dt>{UI_COPY.hero.manifestRows.stack[locale]}</dt>
-              <dd>{UI_COPY.hero.manifestRows.stackVal}</dd>
-            </div>
-            <div className="manifest-row">
-              <dt>{UI_COPY.hero.manifestRows.repos[locale]}</dt>
-              <dd className="tabular">{UI_COPY.hero.manifestRows.reposVal[locale]}</dd>
-            </div>
-            <div className="manifest-row">
-              <dt>{UI_COPY.hero.manifestRows.deploy[locale]}</dt>
-              <dd>{UI_COPY.hero.manifestRows.deployVal}</dd>
-            </div>
-          </dl>
-
-          <div className="manifest-foot">
-            <span className="manifest-foot-note">{UI_COPY.hero.manifestFoot[locale]}</span>
+          <div className="datum-item">
+            <dt>{UI_COPY.hero.datum.focus[locale]}</dt>
+            <dd>{UI_COPY.hero.datum.focusVal[locale]}</dd>
+          </div>
+          <div className="datum-item">
+            <dt>{UI_COPY.hero.datum.core[locale]}</dt>
+            <dd>{UI_COPY.hero.datum.coreVal}</dd>
+          </div>
+          <div className="datum-item">
+            <dt>{UI_COPY.hero.datum.deploy[locale]}</dt>
+            <dd>{UI_COPY.hero.datum.deployVal}</dd>
+          </div>
+          <div className="datum-copy-cell">
             <button
               type="button"
               className="copy-inline-btn"
@@ -137,7 +106,7 @@ export function Hero({ locale, isMac, onOpenPalette, onCopyGithub }: HeroProps) 
               <span>{copied ? UI_COPY.hero.copied[locale] : UI_COPY.hero.copyHandle[locale]}</span>
             </button>
           </div>
-        </aside>
+        </dl>
       </div>
     </section>
   );
