@@ -12,7 +12,7 @@ export function Footer({ locale, onOpenPalette }: FooterProps) {
       <div className="container footer-grid">
         <div className="footer-identity">
           <span className="footer-name">
-            {PROFILE.name} <span className="mono" style={{ color: 'var(--text-muted)' }}>({PROFILE.handle})</span>
+            {PROFILE.name} <span className="mono" style={{ color: 'var(--ink-muted)' }}>({PROFILE.handle})</span>
           </span>
           <span className="footer-meta">
             {UI_COPY.footer.builtWith[locale]} © <span className="tabular">{PROFILE.copyrightYear}</span>
