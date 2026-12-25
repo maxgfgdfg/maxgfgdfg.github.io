@@ -23,7 +23,6 @@ export interface ProjectItem {
   category: Exclude<ProjectCategory, 'all'>;
   featured?: boolean;
   kindLabel: LocalizedText;
-  statusLabel: LocalizedText;
   summary: LocalizedText;
   architectureNotes: LocalizedText;
   highlights: {
@@ -37,7 +36,6 @@ export interface ProjectItem {
 
 export interface StackGroup {
   id: string;
-  index: string;
   title: LocalizedText;
   note: LocalizedText;
   items: string[];
@@ -68,69 +66,53 @@ export const UI_COPY = {
   },
   hero: {
     status: { en: 'Available for fullstack work', ru: 'Открыт к fullstack-задачам' },
-    role: { en: 'Fullstack Developer', ru: 'Fullstack-разработчик' },
+    coords: { en: '@maxgfgdfg · Fullstack Developer', ru: '@maxgfgdfg · Fullstack-разработчик' },
     lead: {
-      en: 'I build web applications end to end, from typed APIs and database schemas to responsive interfaces that stay fast under real load.',
-      ru: 'Пишу веб-приложения целиком: от типизированных API и схем баз данных до быстрых, отзывчивых интерфейсов.',
+      en: 'I build web apps from database schema and REST or SSE APIs through to fast, accessible interfaces.',
+      ru: 'Пишу веб-приложения от схемы базы и REST/SSE API до быстрых и доступных интерфейсов.',
     },
     ctaProjects: { en: 'View projects', ru: 'Смотреть проекты' },
     ctaGithub: { en: 'GitHub', ru: 'GitHub' },
-    ctaPalette: { en: 'Command palette', ru: 'Палитра команд' },
-    manifestFile: 'profile.manifest',
-    manifestState: { en: 'ONLINE', ru: 'В СЕТИ' },
-    manifestRows: {
-      handle: { en: 'handle', ru: 'аккаунт' },
-      focus: { en: 'focus', ru: 'профиль' },
-      focusVal: { en: 'API, Realtime UI, Infra', ru: 'API, realtime UI, инфра' },
-      stack: { en: 'core', ru: 'база' },
-      stackVal: 'TypeScript · React 19 · Node.js',
-      repos: { en: 'selected', ru: 'проекты' },
-      reposVal: { en: '3 active repositories', ru: '3 активных репозитория' },
-      deploy: { en: 'hosting', ru: 'хостинг' },
+    ctaPalette: { en: 'Commands', ru: 'Команды' },
+    datum: {
+      handle: { en: 'Handle', ru: 'Аккаунт' },
+      focus: { en: 'Focus', ru: 'Профиль' },
+      focusVal: { en: 'APIs, Realtime UI, Infra', ru: 'API, realtime UI, инфра' },
+      core: { en: 'Core', ru: 'База' },
+      coreVal: 'TypeScript · React 19 · Node.js',
+      deploy: { en: 'Hosting', ru: 'Хостинг' },
       deployVal: 'GitHub Pages · Actions',
     },
-    manifestFoot: { en: 'Public source only', ru: 'Только открытый код' },
     copyHandle: { en: 'Copy GitHub', ru: 'Скопировать' },
     copied: { en: 'Copied', ru: 'Скопировано' },
   },
   work: {
-    eyebrow: { en: '01 / Selected work', ru: '01 / Избранные проекты' },
-    title: { en: 'Repositories built to run cleanly', ru: 'Репозитории и рабочие системы' },
-    desc: {
-      en: 'A small set of focused projects covering realtime fullstack tooling, static deployment pipelines, and experimental scripts.',
-      ru: 'Небольшой набор проектов: fullstack-платформа мониторинга, статический пайплайн портфолио и песочница для скриптов.',
-    },
+    title: { en: 'Selected work', ru: 'Избранные проекты' },
     filters: {
       all: { en: 'All', ru: 'Все' },
       fullstack: { en: 'Fullstack', ru: 'Fullstack' },
       frontend: { en: 'Frontend', ru: 'Frontend' },
       experiments: { en: 'Experiments', ru: 'Эксперименты' },
     },
-    inspect: { en: 'Architecture notes', ru: 'Архитектура' },
+    inspect: { en: 'Architecture', ru: 'Архитектура' },
     source: { en: 'Repository', ru: 'Репозиторий' },
     liveSite: { en: 'Live site', ru: 'Сайт' },
-    archHeader: { en: 'Monorepo topology', ru: 'Схема монорепозитория' },
-    archHint: { en: 'Select a layer', ru: 'Выберите слой' },
-    dialogHighlights: { en: 'Key design decisions', ru: 'Ключевые решения' },
+    archHeader: { en: 'Monorepo signal path', ru: 'Схема монорепозитория' },
+    archHint: { en: 'Select a node', ru: 'Выберите слой' },
+    dialogHighlights: { en: 'Design decisions', ru: 'Решения' },
     dialogStack: { en: 'Stack', ru: 'Стек' },
     dialogArch: { en: 'Architecture overview', ru: 'Обзор архитектуры' },
     copyRepoUrl: { en: 'Copy repo URL', ru: 'Копировать URL' },
     close: { en: 'Close', ru: 'Закрыть' },
   },
   stack: {
-    eyebrow: { en: '02 / Engineering stack', ru: '02 / Инженерный стек' },
-    title: { en: 'Tools I ship with', ru: 'Инструменты в работе' },
-    desc: {
-      en: 'Grouped by layer rather than badge volume. I reach for standard platform primitives before adding abstractions.',
-      ru: 'Сгруппировано по слоям, без лишней пёстрой витрины. Сначала стандартные возможности платформы, потом зависимости.',
-    },
+    title: { en: 'Engineering stack', ru: 'Инженерный стек' },
   },
   principles: {
-    eyebrow: { en: '03 / How I build', ru: '03 / Принципы работы' },
-    title: { en: 'Engineering habits', ru: 'Как я проектирую и пишу код' },
-    desc: {
-      en: 'Short notes on the defaults I stick to when taking a feature from schema to production.',
-      ru: 'Короткие правила, которых придерживаюсь от схемы данных до публикации.',
+    title: { en: 'How I build', ru: 'Как я пишу код' },
+    note: {
+      en: 'Defaults I follow when taking a service from schema to deploy.',
+      ru: 'Правила, которых придерживаюсь от схемы данных до деплоя.',
     },
   },
   footer: {
@@ -154,9 +136,9 @@ export const UI_COPY = {
     },
     items: {
       top: { en: 'Go to top', ru: 'В начало страницы' },
-      work: { en: 'Jump to Selected Work', ru: 'Перейти к проектам' },
-      stack: { en: 'Jump to Engineering Stack', ru: 'Перейти к стеку' },
-      principles: { en: 'Jump to How I Build', ru: 'Перейти к принципам' },
+      work: { en: 'Jump to Selected work', ru: 'Перейти к проектам' },
+      stack: { en: 'Jump to Engineering stack', ru: 'Перейти к стеку' },
+      principles: { en: 'Jump to How I build', ru: 'Перейти к принципам' },
       inspectNexus: { en: 'Inspect nexus-ops architecture', ru: 'Открыть архитектуру nexus-ops' },
       switchLang: { en: 'Switch language to Russian', ru: 'Переключить язык на English' },
       copyGithub: { en: 'Copy GitHub profile URL', ru: 'Скопировать ссылку на GitHub' },
@@ -186,28 +168,27 @@ export const PROJECTS: ProjectItem[] = [
     repoUrl: 'https://github.com/maxgfgdfg/nexus-ops',
     category: 'fullstack',
     featured: true,
-    kindLabel: { en: 'Flagship monorepo', ru: 'Флагманский монорепозиторий' },
-    statusLabel: { en: 'Active', ru: 'Активен' },
+    kindLabel: { en: 'Monorepo', ru: 'Монорепозиторий' },
     summary: {
-      en: 'Real-time service and incident operations platform with a typed Node.js API, Server-Sent Events live stream, React 19 dashboard, and Docker Compose setup.',
-      ru: 'Платформа мониторинга сервисов и инцидентов в реальном времени: типизированный API на Node.js, поток Server-Sent Events, дашборд на React 19 и запуск через Docker Compose.',
+      en: 'Realtime service and incident operations platform with a typed Node.js API, Server-Sent Events stream, React 19 dashboard, and Docker Compose setup.',
+      ru: 'Платформа мониторинга сервисов и инцидентов: типизированный API на Node.js, поток Server-Sent Events, дашборд на React 19 и запуск в Docker Compose.',
     },
     architectureNotes: {
-      en: 'Organized as a three-part workspace where API and frontend import the exact same TypeScript domain types. Health probes run with AbortController timeouts, updates fan out over a native SSE stream, and the UI switches to an interactive Local Demo Mode when the backend is offline.',
-      ru: 'Собран как монорепозиторий из трёх частей: API и фронтенд используют одни и те же TypeScript-типы. HTTP-проверки работают с таймаутами AbortController, обновления приходят по нативному SSE-потоку, а без бэкенда интерфейс переключается в локальный демо-режим.',
+      en: 'Three workspaces share one TypeScript contract. HTTP health probes run with AbortController timeouts, live updates push over native SSE, and the React dashboard switches to Local Demo Mode if the API is unreachable.',
+      ru: 'Три пакета в монорепозитории делят один TypeScript-контракт. HTTP-проверки ограничены таймаутами AbortController, обновления идут через нативный SSE, а без запущенного API дашборд работает в локальном демо-режиме.',
     },
     highlights: {
       en: [
-        'Shared domain contracts in packages/shared across server and UI',
-        'Native node:http REST API with SSE stream (/api/stream) and JSON fallback storage',
-        'HTTP latency probes using AbortController timeouts and rolling history',
-        'Graceful Local Demo Mode in React 19 when the API is unreachable',
+        'Shared domain types in packages/shared across API and UI',
+        'Native node:http REST API with /api/stream SSE channel',
+        'HTTP latency probes using AbortController timeouts',
+        'Local Demo Mode fallback when the backend is offline',
       ],
       ru: [
-        'Общие контракты типов в packages/shared для сервера и интерфейса',
-        'REST API на node:http с SSE-потоком (/api/stream) и опциональным JSON-хранилищем',
-        'HTTP-проверки задержки с таймаутами через AbortController и историей замеров',
-        'Автоматический локальный демо-режим в React 19, если API недоступен',
+        'Общие типы в packages/shared для сервера и интерфейса',
+        'REST API на node:http с каналом /api/stream на SSE',
+        'Замеры задержки HTTP с таймаутами AbortController',
+        'Локальный демо-режим, если бэкенд не запущен',
       ],
     },
     stack: ['TypeScript', 'Node.js', 'React 19', 'SSE', 'Docker', 'node:test'],
@@ -217,8 +198,8 @@ export const PROJECTS: ProjectItem[] = [
         label: 'apps/web',
         path: 'apps/web/',
         summary: {
-          en: 'React 19 + Vite dark operations console subscribing to EventSource updates, SVG latency sparklines, status filters, and EN/RU toggle.',
-          ru: 'Дашборд на React 19 и Vite с подпиской на EventSource, SVG-графиками задержки, фильтрами статусов и переключателем EN/RU.',
+          en: 'React 19 and Vite operations console subscribing to EventSource updates, inline SVG latency sparklines, status filters, and EN/RU switcher.',
+          ru: 'Консоль на React 19 и Vite с подпиской на EventSource, SVG-графиками задержки, фильтрами статусов и переключателем EN/RU.',
         },
       },
       {
@@ -226,8 +207,8 @@ export const PROJECTS: ProjectItem[] = [
         label: 'apps/api',
         path: 'apps/api/',
         summary: {
-          en: 'Dependency-free node:http server exposing health, service CRUD, probes, incident lifecycle routes, and the /api/stream SSE channel.',
-          ru: 'Сервер на node:http без лишних зависимостей: маршруты health, CRUD сервисов, проверки, инциденты и поток /api/stream.',
+          en: 'Dependency-free node:http server with health checks, service CRUD, probes, incident state transitions, and the /api/stream SSE endpoint.',
+          ru: 'Сервер на node:http без лишних зависимостей: health, CRUD сервисов, проверки, инциденты и поток /api/stream.',
         },
       },
       {
@@ -235,7 +216,7 @@ export const PROJECTS: ProjectItem[] = [
         label: 'packages/shared',
         path: 'packages/shared/',
         summary: {
-          en: 'Single source of truth for Service, LatencySample, Incident, OpsSnapshot, and StreamEvent types imported across both apps.',
+          en: 'Single source for Service, LatencySample, Incident, OpsSnapshot, and StreamEvent types imported by both apps.',
           ru: 'Единый источник типов Service, LatencySample, Incident, OpsSnapshot и StreamEvent для обоих приложений.',
         },
       },
@@ -244,8 +225,8 @@ export const PROJECTS: ProjectItem[] = [
         label: 'docker + ci',
         path: 'docker-compose.yml',
         summary: {
-          en: 'Multi-container Docker Compose setup plus GitHub Actions running node:test integration tests and verifying the Vite build on push.',
-          ru: 'Сборка контейнеров через Docker Compose и GitHub Actions с интеграционными тестами node:test и проверкой сборки Vite.',
+          en: 'Docker Compose container setup and GitHub Actions running node:test integration tests plus Vite production builds on push.',
+          ru: 'Контейнеры в Docker Compose и GitHub Actions с тестами node:test и сборкой Vite на каждый пуш.',
         },
       },
     ],
@@ -257,31 +238,30 @@ export const PROJECTS: ProjectItem[] = [
     repoUrl: 'https://github.com/maxgfgdfg/maxgfgdfg.github.io',
     liveUrl: 'https://maxgfgdfg.github.io',
     category: 'frontend',
-    kindLabel: { en: 'Portfolio & CI/CD', ru: 'Портфолио и CI/CD' },
-    statusLabel: { en: 'Live', ru: 'Онлайн' },
+    kindLabel: { en: 'Portfolio', ru: 'Портфолио' },
     summary: {
-      en: 'This portfolio website built with React 19, TypeScript, Vite, custom CSS design tokens, and an automated GitHub Pages workflow.',
-      ru: 'Этот сайт-портфолио на React 19, TypeScript и Vite со своими CSS-токенами и автоматической публикацией в GitHub Pages.',
+      en: 'This portfolio built with React 19, TypeScript, Vite, OKLCH dark surface tokens, and a GitHub Pages deployment workflow.',
+      ru: 'Этот сайт на React 19, TypeScript и Vite с OKLCH-палитрой тёмных поверхностей и автодеплоем в GitHub Pages.',
     },
     architectureNotes: {
-      en: 'Zero UI framework bloat. Typography, colors, spacing, and compositor-only motion curves live in CSS custom properties. State stays local: bilingual EN/RU toggle in localStorage, keyboard-first Ctrl+K command palette, and GitHub Actions workflow deployment straight from main.',
-      ru: 'Без тяжёлых UI-фреймворков. Типографика, палитра, отступы и композитные анимации вынесены в CSS-переменные. Локальный стейт отвечает за язык EN/RU в localStorage и командную палитру Ctrl+K, а деплой запускается в GitHub Actions из main.',
+      en: 'Written with custom CSS variables instead of a UI kit. All transitions target transform, opacity, or clip-path with a full reduced-motion fallback. Language persists in localStorage and Actions deploys ./dist from main.',
+      ru: 'Написан на своих CSS-переменных без UI-кита. Все переходы работают по transform, opacity или clip-path с поддержкой prefers-reduced-motion. Язык сохраняется в localStorage, а GitHub Actions публикует ./dist из main.',
     },
     highlights: {
       en: [
-        'Bilingual EN/RU switcher persisted in localStorage',
-        'Keyboard-accessible Ctrl+K / Cmd+K command palette',
-        'Compositor-only transitions honoring prefers-reduced-motion',
-        'GitHub Actions workflow building and deploying ./dist to Pages',
+        'Bilingual EN/RU state stored in localStorage',
+        'Keyboard-first Ctrl+K / Cmd+K command palette with exit transitions',
+        'Compositor-only motion and reduced-motion still cut',
+        'GitHub Actions workflow deploying ./dist to Pages',
       ],
       ru: [
         'Переключатель EN/RU с сохранением в localStorage',
-        'Командная палитра Ctrl+K / Cmd+K с навигацией с клавиатуры',
-        'Композитные переходы с учётом prefers-reduced-motion',
-        'Деплой ./dist в GitHub Pages через GitHub Actions',
+        'Палитра команд Ctrl+K / Cmd+K с плавным закрытием',
+        'Композитные анимации и режим prefers-reduced-motion',
+        'Публикация ./dist в GitHub Pages через Actions',
       ],
     },
-    stack: ['React 19', 'TypeScript', 'Vite', 'CSS Tokens', 'GitHub Pages'],
+    stack: ['React 19', 'TypeScript', 'Vite', 'OKLCH CSS', 'GitHub Pages'],
     pipelineSteps: ['push:main', 'tsc --noEmit', 'vite build', 'pages:live'],
   },
   {
@@ -291,69 +271,64 @@ export const PROJECTS: ProjectItem[] = [
     repoUrl: 'https://github.com/maxgfgdfg/hype-lab',
     category: 'experiments',
     kindLabel: { en: 'Sandbox', ru: 'Песочница' },
-    statusLabel: { en: 'Active', ru: 'Активен' },
     summary: {
-      en: 'Experimental playground for quick ideas, standalone JavaScript scripts, and rough prototypes before they turn into dedicated tools.',
-      ru: 'Экспериментальная песочница для идей, отдельных JavaScript-скриптов и быстрых прототипов до выделения в отдельные проекты.',
+      en: 'Experimental playground for quick ideas, standalone JavaScript scripts, and early prototypes before moving code into dedicated repos.',
+      ru: 'Песочница для идей, отдельных JavaScript-скриптов и ранних прототипов до переноса в отдельные репозитории.',
     },
     architectureNotes: {
-      en: 'Kept intentionally lightweight so trying an algorithm, API pattern, or interaction idea takes minutes instead of spinning up a full project template. Anything that proves useful gets extracted with proper tests and documentation.',
-      ru: 'Репозиторий специально оставлен лёгким, чтобы проверять гипотезы, скрипты и интерфейсные идеи без лишней настройки. То, что оказывается полезным, переносится в отдельный репозиторий с тестами и документацией.',
+      en: 'Kept small so testing an API behavior or browser trick takes minutes rather than setting up a full project template. Useful pieces graduate to their own repos with tests.',
+      ru: 'Репозиторий намеренно оставлен лёгким, чтобы проверять поведение API или браузера без лишней обвязки. Удачные решения переезжают в отдельные репозитории с тестами.',
     },
     highlights: {
       en: [
-        'Isolated scratch space for fast JavaScript experiments',
-        'Low ceremony setup for testing APIs and browser behaviors',
-        'Acts as an incubator before promoting work to full repos',
+        'Isolated scratch space for JavaScript experiments',
+        'Minimal config for testing browser and runtime behavior',
+        'Incubator before promoting scripts into tested repositories',
       ],
       ru: [
-        'Изолированное место для быстрых экспериментов на JavaScript',
-        'Минимум конфигурации для проверки API и поведения браузера',
-        'Служит полигоном перед переносом решений в отдельные репозитории',
+        'Изолированное место для экспериментов на JavaScript',
+        'Минимум настроек для проверки API и браузера',
+        'Полигон перед переносом кода в отдельные репозитории',
       ],
     },
-    stack: ['JavaScript', 'Prototypes', 'Scripts'],
+    stack: ['JavaScript', 'Scripts', 'Prototypes'],
   },
 ];
 
 export const STACK_GROUPS: StackGroup[] = [
   {
     id: 'frontend',
-    index: '01',
     title: { en: 'Frontend', ru: 'Frontend' },
     note: {
-      en: 'Typed component architecture, accessible interactions, and predictable client state.',
-      ru: 'Типизированные компоненты, доступные интерфейсы и предсказуемое состояние.',
+      en: 'Typed UI components, keyboard access, predictable state.',
+      ru: 'Типизированные компоненты, клавиатурная доступность, понятный стейт.',
     },
     items: ['TypeScript', 'JavaScript', 'React 19', 'Next.js', 'Tailwind CSS', 'HTML / CSS'],
   },
   {
     id: 'backend',
-    index: '02',
     title: { en: 'Backend', ru: 'Backend' },
     note: {
-      en: 'Explicit REST contracts, streaming updates, validation at boundaries, and clear error shapes.',
-      ru: 'Явные REST-контракты, потоковые обновления, валидация на границах и понятные ошибки.',
+      en: 'Explicit REST contracts, SSE streams, boundary validation.',
+      ru: 'Явные REST-контракты, потоки SSE и валидация на границах.',
     },
     items: ['Node.js', 'Express', 'Fastify', 'REST APIs', 'SSE', 'Python'],
   },
   {
     id: 'infra',
-    index: '03',
     title: { en: 'Data & Infra', ru: 'Данные и инфра' },
     note: {
-      en: 'Lean queries, reproducible containers, and predictable Linux deployment targets.',
-      ru: 'Короткие запросы, воспроизводимые контейнеры и предсказуемое окружение на Linux.',
+      en: 'Lean SQL queries, containers, Linux targets.',
+      ru: 'Короткие запросы, контейнеры и понятное окружение на Linux.',
     },
     items: ['PostgreSQL', 'Redis', 'Docker', 'Linux'],
   },
   {
     id: 'tooling',
-    index: '04',
     title: { en: 'Tooling', ru: 'Инструменты' },
     note: {
-      en: 'Fast builds, automated typechecks, and clean release pipelines on every push.',
-      ru: 'Быстрые сборки, проверка типов и автоматические пайплайны на каждый коммит.',
+      en: 'Fast builds, strict typechecks, automated releases.',
+      ru: 'Быстрые сборки, строгий TypeScript и автодеплой.',
     },
     items: ['Git', 'GitHub Actions', 'Vite', 'node:test'],
   },
@@ -367,8 +342,8 @@ export const PRINCIPLES: PrincipleItem[] = [
       ru: 'Один контракт типов между API и UI',
     },
     body: {
-      en: 'Share domain interfaces between backend handlers and frontend views so payload mismatches fail during typecheck instead of in a browser session.',
-      ru: 'Общие интерфейсы для обработчиков бэкенда и компонентов фронтенда ловят расхождения при проверке типов, а не у пользователя.',
+      en: 'Backend handlers and frontend views import the same domain interfaces so mismatched payloads break at typecheck, not in a browser tab.',
+      ru: 'Обработчики бэкенда и компоненты фронтенда импортируют общие интерфейсы, чтобы расхождения ловились при проверке типов, а не в браузере.',
     },
   },
   {
@@ -378,30 +353,30 @@ export const PRINCIPLES: PrincipleItem[] = [
       ru: 'Честные состояния и безопасный откат',
     },
     body: {
-      en: 'Time out external probes explicitly, surface real failures clearly, and provide offline demo paths where visitors need to explore an interface without running a server.',
-      ru: 'Явные таймауты на внешние запросы, понятные сообщения об ошибках и демо-режим там, где интерфейс должен работать и без запущенного сервера.',
+      en: 'Time out external probes explicitly, report real errors plainly, and keep local demo paths ready when visitors open a UI without a backend.',
+      ru: 'Явные таймауты для внешних запросов, понятные ошибки и локальный демо-режим там, где интерфейс открывают без запущенного сервера.',
     },
   },
   {
     index: '03',
     title: {
-      en: 'Native primitives before extra packages',
+      en: 'Platform APIs before extra packages',
       ru: 'Возможности платформы вместо лишних пакетов',
     },
     body: {
-      en: 'Node already ships http, fetch, AbortController, and test runners; browsers already ship EventSource and CSS custom properties. Add dependencies only when they remove real complexity.',
-      ru: 'В Node уже есть http, fetch, AbortController и раннер тестов, в браузере есть EventSource и CSS-переменные. Зависимость нужна только когда реально убирает сложность.',
+      en: 'Node ships http, fetch, AbortController, and node:test; browsers ship EventSource and CSS variables. Add a dependency only when it removes real work.',
+      ru: 'В Node уже есть http, fetch, AbortController и node:test, в браузере есть EventSource и CSS-переменные. Пакет нужен только когда реально убирает сложность.',
     },
   },
   {
     index: '04',
     title: {
-      en: 'Automated verification on every push',
-      ru: 'Автоматические проверки на каждый пуш',
+      en: 'Checks wired on every push',
+      ru: 'Проверки на каждый пуш',
     },
     body: {
-      en: 'Wire CI, strict TypeScript checks, and static deployment right at project creation so shipping stays boring and reproducible.',
-      ru: 'С самого старта подключаю CI, строгий TypeScript и автодеплой, чтобы релизы оставались предсказуемыми и повторяемыми.',
+      en: 'Add CI, strict TypeScript checks, and static deployment from day one so shipping stays routine and reproducible.',
+      ru: 'CI, строгий TypeScript и автодеплой подключаю с самого начала, чтобы выкладка оставалась спокойной и повторяемой.',
     },
   },
 ];
