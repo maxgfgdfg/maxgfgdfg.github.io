@@ -9,10 +9,12 @@ import { SelectedWork } from './components/SelectedWork';
 import { StackSection } from './components/StackSection';
 import { Toast } from './components/Toast';
 import { PROFILE, UI_COPY, type Locale, type ProjectItem } from './data/content';
+import { useAmbientStage } from './hooks/useAmbientStage';
 import { useLocale } from './hooks/useLocale';
 
 export function App() {
   const { locale, setLocale, toggleLocale } = useLocale();
+  const { lightRef, planeRef, progressRef } = useAmbientStage();
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -111,33 +113,40 @@ export function App() {
 
   return (
     <>
-      <a href="#main-content" className="skip-link">
-        {UI_COPY.skipToContent[locale]}
-      </a>
+      <div ref={planeRef} className="drafting-plane" aria-hidden="true" />
+      <div className="horizon-wash" aria-hidden="true" />
+      <div ref={lightRef} className="pointer-light" data-active="false" aria-hidden="true" />
+      <div ref={progressRef} className="scroll-progress" aria-hidden="true" />
 
-      <Header
-        locale={locale}
-        onSelectLocale={handleSelectLocale}
-        onOpenPalette={() => setPaletteOpen(true)}
-        isMac={isMac}
-      />
+      <div className="site-shell">
+        <a href="#main-content" className="skip-link">
+          {UI_COPY.skipToContent[locale]}
+        </a>
 
-      <main id="main-content">
-        <Hero
+        <Header
           locale={locale}
-          isMac={isMac}
+          onSelectLocale={handleSelectLocale}
           onOpenPalette={() => setPaletteOpen(true)}
-          onCopyGithub={handleCopyGithub}
+          isMac={isMac}
         />
 
-        <SelectedWork locale={locale} onInspect={(project) => setActiveProject(project)} />
+        <main id="main-content">
+          <Hero
+            locale={locale}
+            isMac={isMac}
+            onOpenPalette={() => setPaletteOpen(true)}
+            onCopyGithub={handleCopyGithub}
+          />
 
-        <StackSection locale={locale} />
+          <SelectedWork locale={locale} onInspect={(project) => setActiveProject(project)} />
 
-        <PrinciplesSection locale={locale} />
-      </main>
+          <StackSection locale={locale} />
 
-      <Footer locale={locale} onOpenPalette={() => setPaletteOpen(true)} />
+          <PrinciplesSection locale={locale} />
+        </main>
+
+        <Footer locale={locale} onOpenPalette={() => setPaletteOpen(true)} />
+      </div>
 
       <ProjectDialog
         project={activeProject}
