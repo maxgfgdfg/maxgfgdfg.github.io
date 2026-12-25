@@ -1,0 +1,67 @@
+/* ==========================================================================
+   Motion Design Tokens (compositor-only: transform, opacity, clip-path)
+   ========================================================================== */
+
+:root {
+  --motion-duration-instant: 100ms;
+  --motion-duration-fast: 150ms;
+  --motion-duration-normal: 240ms;
+  --motion-duration-moderate: 320ms;
+  --motion-duration-slow: 460ms;
+
+  /* Asymmetric exits (20-30% faster than matching enter) */
+  --motion-duration-exit-fast: 120ms;
+  --motion-duration-exit-normal: 180ms;
+  --motion-duration-exit-moderate: 240ms;
+  --motion-duration-exit-slow: 320ms;
+
+  /* Stagger cadence */
+  --motion-stagger-tight: 35ms;
+  --motion-stagger-normal: 45ms;
+  --motion-stagger-max-total: 400ms;
+
+  /* Curves */
+  --motion-ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-ease-exit: cubic-bezier(0.7, 0, 0.84, 0);
+  --motion-ease-move: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-ease-editorial: cubic-bezier(0.19, 1, 0.22, 1);
+
+  /* Transform deltas */
+  --motion-distance-xs: 4px;
+  --motion-distance-sm: 10px;
+  --motion-distance-md: 16px;
+  --motion-scale-press: 0.975;
+  --motion-scale-enter: 0.97;
+
+  --motion-opacity-fallback: 120ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-duration-instant: 0.01ms;
+    --motion-duration-fast: 80ms;
+    --motion-duration-normal: 100ms;
+    --motion-duration-moderate: 120ms;
+    --motion-duration-slow: 120ms;
+
+    --motion-duration-exit-fast: 60ms;
+    --motion-duration-exit-normal: 80ms;
+    --motion-duration-exit-moderate: 100ms;
+    --motion-duration-exit-slow: 100ms;
+
+    --motion-stagger-tight: 0ms;
+    --motion-stagger-normal: 0ms;
+    --motion-stagger-max-total: 0ms;
+
+    --motion-ease-enter: cubic-bezier(0.2, 0, 0, 1);
+    --motion-ease-exit: cubic-bezier(0.2, 0, 0, 1);
+    --motion-ease-move: cubic-bezier(0.2, 0, 0, 1);
+    --motion-ease-editorial: cubic-bezier(0.2, 0, 0, 1);
+
+    --motion-distance-xs: 0px;
+    --motion-distance-sm: 0px;
+    --motion-distance-md: 0px;
+    --motion-scale-press: 1;
+    --motion-scale-enter: 1;
+  }
+}
