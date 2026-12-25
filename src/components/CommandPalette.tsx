@@ -39,11 +39,46 @@ export function CommandPalette({
   onCopySite,
   onInspectProject,
 }: CommandPaletteProps) {
+  const [rendered, setRendered] = useState(open);
+  const [closing, setClosing] = useState(false);
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
   const panelRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
+  const exitTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (exitTimerRef.current !== null) {
+      window.clearTimeout(exitTimerRef.current);
+      exitTimerRef.current = null;
+    }
+
+    if (open) {
+      setRendered(true);
+      setClosing(false);
+      return;
+    }
+
+    if (rendered) {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      setClosing(true);
+      exitTimerRef.current = window.setTimeout(
+        () => {
+          setRendered(false);
+          setClosing(false);
+          exitTimerRef.current = null;
+        },
+        reduced ? 90 : 175,
+      );
+    }
+
+    return () => {
+      if (exitTimerRef.current !== null) {
+        window.clearTimeout(exitTimerRef.current);
+      }
+    };
+  }, [open, rendered]);
 
   const items = useMemo<CommandItem[]>(() => {
     const jumpTo = (selector: string) => {
@@ -129,7 +164,7 @@ export function CommandPalette({
         id: 'act-lang',
         group: 'actions',
         label: UI_COPY.palette.items.switchLang[locale],
-        meta: locale === 'en' ? 'EN -> RU' : 'RU -> EN',
+        meta: locale === 'en' ? 'EN → RU' : 'RU → EN',
         keywords: 'language locale english russian язык русский английский',
         icon: <IconGlobe size={14} />,
         run: () => {
@@ -182,14 +217,19 @@ export function CommandPalette({
     previousFocusRef.current = document.activeElement as HTMLElement | null;
     setQuery('');
     setActiveIndex(0);
-    inputRef.current?.focus();
+    window.requestAnimationFrame(() => inputRef.current?.focus());
 
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
     return () => {
       document.body.style.overflow = prevOverflow;
-      previousFocusRef.current?.focus();
+      const target = previousFocusRef.current;
+      window.requestAnimationFrame(() => {
+        if (!document.querySelector('[role="dialog"][data-state="open"]')) {
+          target?.focus();
+        }
+      });
     };
   }, [open]);
 
@@ -247,13 +287,14 @@ export function CommandPalette({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [activeIndex, filtered, onClose, open]);
 
-  if (!open) return null;
+  if (!rendered) return null;
 
   const groupedOrder: Array<CommandItem['group']> = ['nav', 'projects', 'actions'];
 
   return (
     <div
       className="dialog-backdrop palette-backdrop"
+      data-state={closing ? 'closing' : 'open'}
       role="presentation"
       onClick={(event) => {
         if (event.target === event.currentTarget) {
@@ -264,6 +305,7 @@ export function CommandPalette({
       <div
         ref={panelRef}
         className="palette-panel"
+        data-state={closing ? 'closing' : 'open'}
         role="dialog"
         aria-modal="true"
         aria-label={UI_COPY.palette.ariaLabel[locale]}
