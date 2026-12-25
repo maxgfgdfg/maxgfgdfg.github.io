@@ -26,19 +26,24 @@ function NexusTopologyDiagram({
   activeId: string;
   onSelect: (id: string) => void;
 }) {
-  const activeStroke = '#58a6ff';
-  const idleStroke = 'rgba(196, 212, 232, 0.22)';
+  const signalBlue = '#58a6ff';
+  const signalGreen = '#3fb950';
+  const idleStroke = 'rgba(206, 222, 244, 0.2)';
   const activeFill = 'rgba(88, 166, 255, 0.14)';
-  const idleFill = '#101620';
+  const idleFill = '#0e131b';
 
   const isSelected = (id: string) => activeId === id;
+  const webApiLit = isSelected('web') || isSelected('api');
+  const webSharedLit = isSelected('web') || isSelected('shared');
+  const apiSharedLit = isSelected('api') || isSelected('shared');
+  const infraLit = isSelected('infra');
 
   return (
     <svg
       className="arch-diagram"
       viewBox="0 0 420 206"
       role="img"
-      aria-label="nexus-ops monorepo architecture diagram"
+      aria-label="nexus-ops monorepo architecture signal diagram"
     >
       <defs>
         <marker
@@ -50,37 +55,49 @@ function NexusTopologyDiagram({
           markerHeight="5"
           orient="auto-start-reverse"
         >
-          <path d="M0 1 L7 4 L0 7" fill="none" stroke="rgba(196,212,232,0.45)" strokeWidth="1.4" />
+          <path d="M0 1 L7 4 L0 7" fill="none" stroke="rgba(206,222,244,0.48)" strokeWidth="1.4" />
+        </marker>
+        <marker
+          id="arch-arrow-active"
+          viewBox="0 0 8 8"
+          refX="7"
+          refY="4"
+          markerWidth="5"
+          markerHeight="5"
+          orient="auto-start-reverse"
+        >
+          <path d="M0 1 L7 4 L0 7" fill="none" stroke={signalBlue} strokeWidth="1.4" />
         </marker>
       </defs>
 
-      {/* Subtle guide frame */}
       <rect
         x="4"
         y="4"
         width="412"
         height="198"
         rx="8"
-        fill="#090d13"
-        stroke="rgba(196,212,232,0.08)"
+        fill="#080b10"
+        stroke="rgba(206,222,244,0.08)"
       />
 
-      {/* Connector lines */}
+      {/* Active signal links */}
       <line
+        className="arch-signal-path"
         x1="158"
-        y1="52"
+        y1="53"
         x2="258"
-        y2="52"
-        stroke="rgba(88,166,255,0.55)"
-        strokeWidth="1.25"
-        markerEnd="url(#arch-arrow)"
-        markerStart="url(#arch-arrow)"
+        y2="53"
+        stroke={webApiLit ? signalBlue : 'rgba(206,222,244,0.28)'}
+        strokeWidth={webApiLit ? 1.75 : 1.15}
+        opacity={webApiLit ? 1 : 0.65}
+        markerEnd={webApiLit ? 'url(#arch-arrow-active)' : 'url(#arch-arrow)'}
+        markerStart={webApiLit ? 'url(#arch-arrow-active)' : 'url(#arch-arrow)'}
       />
       <text
         x="208"
         y="44"
         textAnchor="middle"
-        fill="#8291a5"
+        fill={webApiLit ? '#e6edf3' : '#8493a8'}
         fontSize="9.5"
         fontFamily="JetBrains Mono, monospace"
       >
@@ -88,22 +105,48 @@ function NexusTopologyDiagram({
       </text>
 
       <line
+        className="arch-signal-path"
         x1="92"
         y1="82"
         x2="164"
-        y2="122"
-        stroke="rgba(196,212,232,0.28)"
-        strokeWidth="1.15"
+        y2="112"
+        stroke={webSharedLit ? signalBlue : 'rgba(206,222,244,0.24)'}
+        strokeWidth={webSharedLit ? 1.5 : 1.1}
         strokeDasharray="3 3"
+        opacity={webSharedLit ? 1 : 0.6}
       />
       <line
+        className="arch-signal-path"
         x1="328"
         y1="82"
         x2="256"
-        y2="122"
-        stroke="rgba(196,212,232,0.28)"
-        strokeWidth="1.15"
+        y2="112"
+        stroke={apiSharedLit ? signalBlue : 'rgba(206,222,244,0.24)'}
+        strokeWidth={apiSharedLit ? 1.5 : 1.1}
         strokeDasharray="3 3"
+        opacity={apiSharedLit ? 1 : 0.6}
+      />
+
+      {/* Infra vertical ticks */}
+      <line
+        className="arch-signal-path"
+        x1="90"
+        y1="82"
+        x2="90"
+        y2="162"
+        stroke={infraLit ? signalGreen : 'rgba(206,222,244,0.12)'}
+        strokeWidth={infraLit ? 1.4 : 1}
+        opacity={infraLit ? 0.9 : 0.45}
+      />
+      <line
+        className="arch-signal-path"
+        x1="330"
+        y1="82"
+        x2="330"
+        y2="162"
+        stroke={infraLit ? signalGreen : 'rgba(206,222,244,0.12)'}
+        strokeWidth={infraLit ? 1.4 : 1}
+        opacity={infraLit ? 0.9 : 0.45}
       />
 
       {/* apps/web */}
@@ -127,14 +170,14 @@ function NexusTopologyDiagram({
           height="58"
           rx="6"
           fill={isSelected('web') ? activeFill : idleFill}
-          stroke={isSelected('web') ? activeStroke : idleStroke}
+          stroke={isSelected('web') ? signalBlue : idleStroke}
           strokeWidth={isSelected('web') ? 1.5 : 1}
         />
         <text
           x="90"
           y="48"
           textAnchor="middle"
-          fill={isSelected('web') ? '#e6edf3' : '#a8b4c4'}
+          fill={isSelected('web') ? '#e6edf3' : '#adb9c9'}
           fontSize="11.5"
           fontWeight="600"
           fontFamily="JetBrains Mono, monospace"
@@ -145,7 +188,7 @@ function NexusTopologyDiagram({
           x="90"
           y="66"
           textAnchor="middle"
-          fill="#8291a5"
+          fill="#8493a8"
           fontSize="9.5"
           fontFamily="JetBrains Mono, monospace"
         >
@@ -174,14 +217,14 @@ function NexusTopologyDiagram({
           height="58"
           rx="6"
           fill={isSelected('api') ? activeFill : idleFill}
-          stroke={isSelected('api') ? activeStroke : idleStroke}
+          stroke={isSelected('api') ? signalBlue : idleStroke}
           strokeWidth={isSelected('api') ? 1.5 : 1}
         />
         <text
           x="330"
           y="48"
           textAnchor="middle"
-          fill={isSelected('api') ? '#e6edf3' : '#a8b4c4'}
+          fill={isSelected('api') ? '#e6edf3' : '#adb9c9'}
           fontSize="11.5"
           fontWeight="600"
           fontFamily="JetBrains Mono, monospace"
@@ -192,7 +235,7 @@ function NexusTopologyDiagram({
           x="330"
           y="66"
           textAnchor="middle"
-          fill="#8291a5"
+          fill="#8493a8"
           fontSize="9.5"
           fontFamily="JetBrains Mono, monospace"
         >
@@ -221,14 +264,14 @@ function NexusTopologyDiagram({
           height="42"
           rx="6"
           fill={isSelected('shared') ? activeFill : idleFill}
-          stroke={isSelected('shared') ? activeStroke : idleStroke}
+          stroke={isSelected('shared') ? signalBlue : idleStroke}
           strokeWidth={isSelected('shared') ? 1.5 : 1}
         />
         <text
           x="210"
           y="133"
           textAnchor="middle"
-          fill={isSelected('shared') ? '#e6edf3' : '#a8b4c4'}
+          fill={isSelected('shared') ? '#e6edf3' : '#adb9c9'}
           fontSize="11"
           fontWeight="500"
           fontFamily="JetBrains Mono, monospace"
@@ -257,15 +300,15 @@ function NexusTopologyDiagram({
           width="376"
           height="28"
           rx="5"
-          fill={isSelected('infra') ? 'rgba(63, 185, 80, 0.14)' : '#101620'}
-          stroke={isSelected('infra') ? '#3fb950' : 'rgba(63, 185, 80, 0.32)'}
-          strokeWidth={isSelected('infra') ? 1.5 : 1}
+          fill={infraLit ? 'rgba(63, 185, 80, 0.14)' : '#0e131b'}
+          stroke={infraLit ? signalGreen : 'rgba(63, 185, 80, 0.34)'}
+          strokeWidth={infraLit ? 1.5 : 1}
         />
         <text
           x="210"
           y="180"
           textAnchor="middle"
-          fill={isSelected('infra') ? '#e6edf3' : '#8291a5'}
+          fill={infraLit ? '#e6edf3' : '#8493a8'}
           fontSize="10"
           fontFamily="JetBrains Mono, monospace"
         >
@@ -286,23 +329,22 @@ export function SelectedWork({ locale, onInspect }: SelectedWorkProps) {
       ? PROJECTS
       : PROJECTS.filter((project) => project.category === activeFilter);
 
+  const featuredProject = filteredProjects.find((project) => project.featured);
+  const secondaryProjects = filteredProjects.filter((project) => !project.featured);
+
   return (
     <section
       id="work"
       ref={ref}
-      className="section reveal"
+      className="section-work reveal"
       data-visible={visible}
       aria-labelledby="work-heading"
     >
       <div className="container">
-        <div className="section-header section-header-split">
-          <div>
-            <div className="section-eyebrow tabular">{UI_COPY.work.eyebrow[locale]}</div>
-            <h2 id="work-heading" className="section-title">
-              {UI_COPY.work.title[locale]}
-            </h2>
-            <p className="section-desc">{UI_COPY.work.desc[locale]}</p>
-          </div>
+        <div className="section-head section-head-split">
+          <h2 id="work-heading" className="section-title">
+            {UI_COPY.work.title[locale]}
+          </h2>
 
           <div className="filter-bar" role="group" aria-label="Filter repositories">
             {FILTER_OPTIONS.map((option) => (
@@ -319,128 +361,132 @@ export function SelectedWork({ locale, onInspect }: SelectedWorkProps) {
           </div>
         </div>
 
-        <div className="work-grid">
-          {filteredProjects.map((project) => {
-            const isFeatured = Boolean(project.featured);
-            const isSolo = filteredProjects.length === 1 && !isFeatured;
-            const layers = project.archLayers ?? [];
-            const activeLayer = layers.find((layer) => layer.id === activeLayerId) ?? layers[0];
+        {featuredProject && featuredProject.archLayers ? (() => {
+          const layers = featuredProject.archLayers;
+          const activeLayer = layers.find((layer) => layer.id === activeLayerId) ?? layers[0];
 
-            return (
-              <article
-                key={project.id}
-                className={`project-card${isFeatured ? ' project-card-featured' : ''}${isSolo ? ' project-card-solo' : ''}`}
-              >
-                <div className={isFeatured ? 'project-card-featured-inner' : undefined}>
-                  <div className="project-card-body">
-                    <div className="project-meta-row">
-                      <span className="project-index tabular">{project.index}</span>
-                      <span
-                        className={`project-kind${project.featured ? ' project-kind-featured' : ''}`}
-                      >
-                        {project.kindLabel[locale]}
-                      </span>
-                    </div>
-
-                    <h3 className="project-title">
-                      <a href={project.repoUrl} target="_blank" rel="noreferrer">
-                        {project.name}
-                      </a>
-                    </h3>
-
-                    <p className="project-summary">{project.summary[locale]}</p>
-
-                    <ul className="project-highlights">
-                      {project.highlights[locale].slice(0, isFeatured ? 4 : 3).map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-
-                    <div className="tag-list">
-                      {project.stack.map((tech) => (
-                        <span key={tech} className="tag">
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-
-                    <div className="project-actions">
-                      <a
-                        href={project.repoUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="btn btn-secondary btn-sm"
-                      >
-                        <IconGitHub size={14} />
-                        <span>{UI_COPY.work.source[locale]}</span>
-                        <IconArrowUpRight size={13} />
-                      </a>
-
-                      {project.liveUrl ? (
-                        <a
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="btn btn-ghost btn-sm"
-                        >
-                          <span>{UI_COPY.work.liveSite[locale]}</span>
-                          <IconArrowUpRight size={13} />
-                        </a>
-                      ) : null}
-
-                      <button
-                        type="button"
-                        className="btn btn-ghost btn-sm"
-                        onClick={() => onInspect(project)}
-                        aria-haspopup="dialog"
-                      >
-                        <IconLayers size={14} />
-                        <span>{UI_COPY.work.inspect[locale]}</span>
-                      </button>
-                    </div>
+          return (
+            <article className="lead-plate">
+              <div className="lead-plate-grid">
+                <div className="lead-plate-body">
+                  <div className="project-meta-row">
+                    <span className="project-index tabular">{featuredProject.index}</span>
+                    <span className="project-kind">{featuredProject.kindLabel[locale]}</span>
                   </div>
 
-                  {isFeatured && layers.length > 0 && activeLayer ? (
-                    <div className="arch-pane">
-                      <div className="arch-pane-head">
-                        <span>{UI_COPY.work.archHeader[locale]}</span>
-                        <span>{UI_COPY.work.archHint[locale]}</span>
-                      </div>
+                  <h3 className="project-title-lead">
+                    <a href={featuredProject.repoUrl} target="_blank" rel="noreferrer">
+                      {featuredProject.name}
+                    </a>
+                  </h3>
 
-                      <NexusTopologyDiagram
-                        layers={layers}
-                        activeId={activeLayer.id}
-                        onSelect={setActiveLayerId}
-                      />
+                  <p className="project-summary">{featuredProject.summary[locale]}</p>
 
-                      <div className="arch-tabs" role="tablist" aria-label={UI_COPY.work.archHeader[locale]}>
-                        {layers.map((layer) => (
-                          <button
-                            key={layer.id}
-                            type="button"
-                            role="tab"
-                            className="arch-tab"
-                            aria-selected={activeLayer.id === layer.id}
-                            onClick={() => setActiveLayerId(layer.id)}
-                          >
-                            {layer.label}
-                          </button>
-                        ))}
-                      </div>
+                  <ul className="project-highlights">
+                    {featuredProject.highlights[locale].map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
 
-                      <div className="arch-detail-box" role="tabpanel">
-                        <p className="arch-detail-title">{activeLayer.path}</p>
-                        <p className="arch-detail-copy">{activeLayer.summary[locale]}</p>
-                      </div>
-                    </div>
-                  ) : null}
+                  <div className="tag-line">
+                    {featuredProject.stack.map((tech) => (
+                      <span key={tech} className="tag-pill">
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="project-actions">
+                    <a
+                      href={featuredProject.repoUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn btn-secondary btn-sm"
+                    >
+                      <IconGitHub size={14} />
+                      <span>{UI_COPY.work.source[locale]}</span>
+                      <IconArrowUpRight size={13} />
+                    </a>
+
+                    <button
+                      type="button"
+                      className="btn btn-ghost btn-sm"
+                      onClick={() => onInspect(featuredProject)}
+                      aria-haspopup="dialog"
+                    >
+                      <IconLayers size={14} />
+                      <span>{UI_COPY.work.inspect[locale]}</span>
+                    </button>
+                  </div>
                 </div>
 
-                {!isFeatured && project.pipelineSteps ? (
-                  <div className="arch-visual-strip">
+                <div className="arch-pane">
+                  <div className="arch-pane-head">
+                    <span>{UI_COPY.work.archHeader[locale]}</span>
+                    <span>{UI_COPY.work.archHint[locale]}</span>
+                  </div>
+
+                  <NexusTopologyDiagram
+                    layers={layers}
+                    activeId={activeLayer.id}
+                    onSelect={setActiveLayerId}
+                  />
+
+                  <div className="arch-tabs" role="tablist" aria-label={UI_COPY.work.archHeader[locale]}>
+                    {layers.map((layer) => (
+                      <button
+                        key={layer.id}
+                        type="button"
+                        role="tab"
+                        className="arch-tab"
+                        aria-selected={activeLayer.id === layer.id}
+                        onClick={() => setActiveLayerId(layer.id)}
+                      >
+                        {layer.label}
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="arch-detail-box" role="tabpanel">
+                    <div key={activeLayer.id} className="arch-detail-inner">
+                      <p className="arch-detail-title">{activeLayer.path}</p>
+                      <p className="arch-detail-copy">{activeLayer.summary[locale]}</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          );
+        })() : null}
+
+        {secondaryProjects.length > 0 ? (
+          <div className="work-index">
+            {secondaryProjects.map((project) => (
+              <article key={project.id} className="work-row">
+                <div className="project-index tabular">{project.index}</div>
+
+                <div>
+                  <div className="project-meta-row" style={{ marginBottom: 8 }}>
+                    <span className="project-kind project-kind-quiet">
+                      {project.kindLabel[locale]}
+                    </span>
+                  </div>
+                  <h3 className="work-row-title">
+                    <a href={project.repoUrl} target="_blank" rel="noreferrer">
+                      {project.name}
+                    </a>
+                  </h3>
+                  <p className="work-row-desc">{project.summary[locale]}</p>
+                </div>
+
+                <div className="work-row-meta">
+                  {project.pipelineSteps ? (
                     <div className="pipeline-strip" aria-label="Deployment pipeline">
                       {project.pipelineSteps.map((step, idx) => (
-                        <span key={step} style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+                        <span
+                          key={step}
+                          style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}
+                        >
                           <span
                             className={`pipeline-step${idx === project.pipelineSteps!.length - 1 ? ' pipeline-step-live' : ''}`}
                           >
@@ -452,12 +498,52 @@ export function SelectedWork({ locale, onInspect }: SelectedWorkProps) {
                         </span>
                       ))}
                     </div>
+                  ) : null}
+                  <div className="tag-line" style={{ paddingTop: 0 }}>
+                    {project.stack.map((tech) => (
+                      <span key={tech}>{tech}</span>
+                    ))}
                   </div>
-                ) : null}
+                </div>
+
+                <div className="work-row-actions">
+                  <a
+                    href={project.repoUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="btn btn-secondary btn-sm"
+                  >
+                    <IconGitHub size={14} />
+                    <span>{UI_COPY.work.source[locale]}</span>
+                    <IconArrowUpRight size={13} />
+                  </a>
+
+                  {project.liveUrl ? (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn btn-ghost btn-sm"
+                    >
+                      <span>{UI_COPY.work.liveSite[locale]}</span>
+                      <IconArrowUpRight size={13} />
+                    </a>
+                  ) : null}
+
+                  <button
+                    type="button"
+                    className="btn btn-ghost btn-sm"
+                    onClick={() => onInspect(project)}
+                    aria-haspopup="dialog"
+                  >
+                    <IconLayers size={14} />
+                    <span>{UI_COPY.work.inspect[locale]}</span>
+                  </button>
+                </div>
               </article>
-            );
-          })}
-        </div>
+            ))}
+          </div>
+        ) : null}
       </div>
     </section>
   );
