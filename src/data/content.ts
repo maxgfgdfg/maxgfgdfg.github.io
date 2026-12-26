@@ -79,7 +79,7 @@ export const UI_COPY = {
       focus: { en: 'Focus', ru: 'Профиль' },
       focusVal: { en: 'APIs, Realtime UI, Infra', ru: 'API, realtime UI, инфра' },
       core: { en: 'Core', ru: 'База' },
-      coreVal: 'TypeScript · React 19 · Node.js',
+      coreVal: 'TypeScript · React 19 · Node.js · Rust',
       deploy: { en: 'Hosting', ru: 'Хостинг' },
       deployVal: 'GitHub Pages · Actions',
     },
@@ -232,8 +232,39 @@ export const PROJECTS: ProjectItem[] = [
     ],
   },
   {
-    id: 'maxgfgdfg-site',
+    id: 'holdem-hud',
     index: '02',
+    name: 'holdem-hud',
+    repoUrl: 'https://github.com/maxgfgdfg/holdem-hud',
+    category: 'fullstack',
+    kindLabel: { en: 'Desktop HUD', ru: 'Оверлей HUD' },
+    summary: {
+      en: 'Standalone Texas Hold’em overlay calculator built in Rust and egui with Monte Carlo equity, outs tracking, beginner advice, and RU/EN UI.',
+      ru: 'Автономный оверлей-калькулятор для техасского холдема на Rust и egui: эквити Monte Carlo, ауты, режим новичка и интерфейс RU/EN.',
+    },
+    architectureNotes: {
+      en: 'Manual input only, with zero game-memory reading or screen capture. Uses an exact bitmask 5-of-7 evaluator, XorShift64 Monte Carlo simulations, and a frameless always-on-top eframe window.',
+      ru: 'Только ручной ввод, без чтения памяти и захвата экрана. Точный битовый оценщик 5 из 7 карт, симулятор Monte Carlo на XorShift64 и прозрачное окно поверх всех окон на eframe.',
+    },
+    highlights: {
+      en: [
+        'Exact 5-of-7 hand evaluator tested against brute-force combos',
+        '20,000-iteration Monte Carlo equity vs 1 to 8 opponents',
+        'Beginner Mode plain-language advice and 10-hand cheat sheet',
+        'Fast keyboard input (As10h / AsTh), bet presets, and hand history',
+      ],
+      ru: [
+        'Точный оценщик 5 из 7 карт, сверенный с полным перебором',
+        'Monte Carlo симуляция на 20 000 раздач против 1–8 соперников',
+        'Режим новичка с понятными советами и шпаргалкой комбинаций',
+        'Быстрый ввод (As10h / AsTh), пресеты банка и история раздач',
+      ],
+    },
+    stack: ['Rust', 'egui / eframe', 'Monte Carlo', 'Windows HUD'],
+  },
+  {
+    id: 'maxgfgdfg-site',
+    index: '03',
     name: 'maxgfgdfg.github.io',
     repoUrl: 'https://github.com/maxgfgdfg/maxgfgdfg.github.io',
     liveUrl: 'https://maxgfgdfg.github.io',
@@ -266,7 +297,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'hype-lab',
-    index: '03',
+    index: '04',
     name: 'hype-lab',
     repoUrl: 'https://github.com/maxgfgdfg/hype-lab',
     category: 'experiments',
@@ -312,7 +343,7 @@ export const STACK_GROUPS: StackGroup[] = [
       en: 'Explicit REST contracts, SSE streams, boundary validation.',
       ru: 'Явные REST-контракты, потоки SSE и валидация на границах.',
     },
-    items: ['Node.js', 'Express', 'Fastify', 'REST APIs', 'SSE', 'Python'],
+    items: ['Node.js', 'Express', 'Fastify', 'REST APIs', 'SSE', 'Python', 'Rust'],
   },
   {
     id: 'infra',
